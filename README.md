@@ -29,8 +29,23 @@ fresh clone.
 
 For another platform, swap `linux/amd64` in the URL for `linux/arm64`, `darwin/amd64`
 (Intel macOS), or `darwin/arm64` (Apple Silicon); the extracted binary is named to match
-(`nerine-pro_darwin_arm64`, and so on). Builds are signed with minisign and the public key
-is in the manual; the CI workflows under `.github/workflows/` show the verify step.
+(`nerine-pro_darwin_arm64`, and so on).
+
+### Verifying the download
+
+Each archive also contains a minisign signature file, `<binary>.minisig`, next to the
+binary. To check that what you downloaded is the binary we built, unmodified:
+
+```
+minisign -Vm nerine-pro_linux_amd64 -P RWQU2gh4P3PliazgjrUbfK3jzZulf0e00aTlgjm1INY/OLzC/NeD7igz
+```
+
+Substitute the binary you extracted (its name encodes your platform, as above). Install
+minisign with your package manager — `brew install minisign`, `apt install minisign`, or
+see <https://jedisct1.github.io/minisign/> — and run this from the directory holding the
+extracted files. A valid signature prints a confirmation; anything else means the download
+was altered or corrupted. The same key is in the manual and is the `NERINE_PUBLIC_KEY`
+variable the CI workflows verify with.
 
 ## The scripts
 
